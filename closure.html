@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<body>
+  <script>
+    //Question-1
+    function createCounter() {
+    let count = 0;
+    return {
+        increment: function () {
+            count++;
+            console.log("Current count:", count);
+        },
+        decrement: function () {
+            count--;
+            console.log("Current count:", count);
+        }
+    };
+}
+//Question-2
+    function createBankAccount() {
+    let balance = 0;
+    let transactionHistory = [];
+    return {
+        deposit: function (amount) {
+            balance += amount;
+            transactionHistory.push(`Deposited: ${amount}`);
+            console.log("Deposited:", amount);
+        },
+        withdraw: function (amount) {
+            if (amount <= balance) {
+                balance -= amount;
+                transactionHistory.push(`Withdrawn: ${amount}`);
+                console.log("Withdrawn:", amount);
+            } else {
+                transactionHistory.push(`Failed withdrawal: ${amount}`);
+                console.log("Insufficient balance");
+            }
+        },
+        getBalance: function () {
+            console.log("Current Balance:", balance);
+            return balance;
+        },
+        getTransactionHistory: function () {
+            return transactionHistory;
+        }
+    };
+}
+  </script>
+</body>
+</html>
